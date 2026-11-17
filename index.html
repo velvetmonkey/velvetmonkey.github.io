@@ -121,6 +121,12 @@
     <code>git ls-files '*.lean' | awk '!/(^|\/)[Tt]ests?\// &amp;&amp; !/(^|\/)[Ee]xamples?\//' | xargs -r grep -h -E '^theorem ' | wc -l</code>.</p>
     <p class="note"><a href="https://velvetmonkey.github.io/lean/">Corpus index</a> ·
     <a href="https://github.com/velvetmonkey?tab=repositories&amp;q=lean">All Lean repositories</a></p>
+
+    <h3>Reasoning compiler, stage 1</h3>
+    <p>A closed experiment: can a hostile reviewer from another model family find planted gaps in a
+    specification when every verdict needs a replayable command? On one artifact, a blind score
+    credited the planted false green in 11 of 30 runs and the admitted scope gap in none.</p>
+    <p class="note"><a href="notes/reasoning-compiler-stage1.html">Experiment note</a></p>
   </section>
 
   <section id="technical-note">

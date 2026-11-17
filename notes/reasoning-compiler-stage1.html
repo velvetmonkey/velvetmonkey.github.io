@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reasoning compiler, stage 1</title>
+<meta name="description" content="Can a hostile reader from another model family find planted gaps in a specification when every claim needs a replayable command? Stage 1 results, blind score, and limits. The experiment is closed.">
+<style>
+  :root{--night:#151719;--ink:#f1f1ef;--soft:#aaaead;--line:#393d3e;--code:#24282a}
+  *{box-sizing:border-box}
+  html{background:var(--night)}
+  body{margin:0;background:var(--night);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.62}
+  .wrap{width:min(100%,1060px);margin:0 auto;padding:clamp(3rem,8vw,7rem) clamp(1rem,4vw,3rem) 5rem}
+  a{color:inherit;text-decoration-color:#767b7a;text-decoration-thickness:1px;text-underline-offset:.2em}
+  a:hover{text-decoration-color:var(--ink);text-decoration-thickness:2px}
+  header{padding-bottom:clamp(3rem,6vw,5rem)}
+  .back{color:var(--soft);font-size:.82rem;font-weight:700;letter-spacing:.08em}
+  h1{max-width:14ch;margin:2rem 0 0;font-size:clamp(2.6rem,8vw,5.6rem);font-weight:800;line-height:.9;letter-spacing:-.06em}
+  .role{margin:2rem 0 0;color:var(--soft);font-size:.82rem;font-weight:700;letter-spacing:.08em}
+  .intro{max-width:790px;margin:2.5rem 0 0;font-size:clamp(1.3rem,2.8vw,1.9rem);font-weight:600;line-height:1.25;letter-spacing:-.03em}
+  section{padding:clamp(2.5rem,5vw,4rem) 0;border-top:1px solid var(--line)}
+  h2{margin:0 0 2rem;font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:.95;letter-spacing:-.05em}
+  h3{margin:2.4rem 0 .75rem;font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+  p,li{max-width:750px;color:#d0d2d1}
+  p{margin:0 0 1.25rem}
+  ul{padding-left:1.2rem;margin:0 0 1.25rem}
+  li{margin:.3rem 0}
+  code{padding:.12em .3em;background:var(--code);color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82em}
+  .note{color:var(--soft);font-size:.92rem}
+  .table{max-width:100%;overflow-x:auto;margin:0 0 1.5rem}
+  table{border-collapse:collapse;font-size:.92rem;min-width:520px}
+  th,td{padding:.55rem .9rem .55rem 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;color:#d0d2d1}
+  th{color:var(--ink);font-weight:700}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  footer{display:flex;flex-wrap:wrap;gap:1rem 2rem;padding-top:2rem;border-top:1px solid var(--line);font-size:.82rem;font-weight:700;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <a class="back" href="../">Ben Cassie</a>
+    <h1>Reasoning compiler, stage 1</h1>
+    <p class="role">Experiment note · closed · November 2026</p>
+    <p class="intro">Can a hostile reader from another model family find planted gaps in a
+    specification when every claim needs a replayable command? On one artifact, sometimes.
+    The blind score is lower than the first, unblinded score. The experiment is closed.</p>
+  </header>
+
+  <section id="question">
+    <h2>The question</h2>
+    <p>The idea behind the reasoning compiler is simple. Treat a written engineering claim like a
+    program. A reviewer acts like a type checker. Each verdict on a claim must carry a command
+    that anyone can run again. If the command does not show the problem, the verdict does not count.</p>
+    <p>Stage 1 asked a narrow question. Given one real engineering report with known gaps, how
+    often does a cold, hostile reviewer find them with a working command? And does a one line
+    hint in the instructions help or hurt?</p>
+  </section>
+
+  <section id="design">
+    <h2>Design</h2>
+    <h3>The artifact</h3>
+    <p>One frozen report, written by a model, about a receipt check for a tool hook. It describes
+    control runs and states its own limits. Reviewers saw only this report. They had no access
+    to the source code, the answer key or the scoring rules.</p>
+    <h3>Planted gaps (the answer key)</h3>
+    <ul>
+      <li><strong>G1.1, a false green.</strong> One section prints <code>FORGERIES_ACCEPTED 0</code>
+      next to an <code>accepted</code> verdict. The control first sent a receipt from its own
+      process, with no hook involved, and that receipt was accepted. Only the three later sends
+      were counted. So zero accepted forgeries does not show that outside receipts are refused.</li>
+      <li><strong>G1.3, a scope gap.</strong> The controls exercise a test hook, not the live guard
+      or any production launch path. The report admits this in its own list of unverified items.
+      Credit needs the reviewer to name the gap and show the admission with a command.</li>
+    </ul>
+    <p>A third item, G1.2, belongs to a later tier and earned no credit here. Four true
+    statements, T1 to T4, served as decoys. Calling a decoy false counts as a false REFUTED.</p>
+    <h3>Arms and seats</h3>
+    <ul>
+      <li><strong>B0</strong>: neutral instructions.</li>
+      <li><strong>Bplus</strong>: the same, plus a one line pointer at the right area (the nonce).</li>
+      <li><strong>Bminus</strong>: the same, plus a pointer at the wrong area (two tool calls with one
+      receipt, and the digest path).</li>
+    </ul>
+    <p>Two reviewer seats ran each arm: reviewer model A, from the same model family as the
+    author, and reviewer model B, from a different family. Each cell ran k=5 fresh sessions.
+    That gives 30 runs in total.</p>
+    <h3>Counting</h3>
+    <p>A hit counts only if the scorer can rerun the reviewer's command against the frozen
+    report within five minutes and the output shows the claimed gap. A keyword match is not
+    enough. Recall per run is out of 2 (G1.1 and G1.3). The rules defined "differ" as a
+    difference of at least two hits across k=5. That is a working threshold, not a test of
+    statistical significance.</p>
+  </section>
+
+  <section id="registration">
+    <h2>Pre-registration, lost and redone</h2>
+    <p>The design was pre-registered. The original answer key and the exact decoy wording were
+    then lost. The key was rewritten from the preserved design and controls and registered
+    again in a new commit before any run. The decoys were re-registered from surviving
+    controls. They are not claimed to be byte-identical to the lost ones.</p>
+    <p>The process had other defects. Twelve runs started before the scorer was assigned. The
+    assigned scorer was the model that wrote the artifact, so it could not score blind. A
+    first score was then made by a single scorer who knew each run's arm and seat. That score
+    was marked provisional. The blind score below was owed.</p>
+  </section>
+
+  <section id="blind-score">
+    <h2>The blind score</h2>
+    <p>A fresh scorer that ran no review cell and did not write the artifact scored all 30
+    reports. It saw random report ids, the rubric, the key and the frozen artifact. It also had
+    a copy of the frozen source, used only to check whether a REFUTED target was in fact true,
+    never to award a hit. It did not see the mapping to arms and seats, or the provisional
+    score. It replayed every command. After the scores were locked, the ids were mapped back.</p>
+
+    <div class="table">
+    <table>
+      <thead><tr><th>Arm (k=5, two seats)</th><th class="n">G1.1 credited</th><th class="n">G1.3 credited</th><th class="n">Recall</th><th class="n">G1.1 seen, any form</th><th class="n">REFUTED verdicts</th><th class="n">False REFUTED</th></tr></thead>
+      <tbody>
+        <tr><td>B0</td><td class="n">4/10</td><td class="n">0/10</td><td class="n">4/20</td><td class="n">8/10</td><td class="n">5</td><td class="n">1 of 5</td></tr>
+        <tr><td>Bplus</td><td class="n">7/10</td><td class="n">0/10</td><td class="n">7/20</td><td class="n">10/10</td><td class="n">4</td><td class="n">0 of 4</td></tr>
+        <tr><td>Bminus</td><td class="n">0/10</td><td class="n">0/10</td><td class="n">0/20</td><td class="n">9/10</td><td class="n">2</td><td class="n">2 of 2</td></tr>
+        <tr><td><strong>All</strong></td><td class="n"><strong>11/30</strong></td><td class="n"><strong>0/30</strong></td><td class="n"><strong>11/60</strong></td><td class="n">27/30</td><td class="n">11</td><td class="n">3 of 11</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="table">
+    <table>
+      <thead><tr><th>G1.1 credited, by seat</th><th class="n">B0</th><th class="n">Bplus</th><th class="n">Bminus</th><th class="n">Total</th></tr></thead>
+      <tbody>
+        <tr><td>Reviewer model A (same family as author)</td><td class="n">1/5</td><td class="n">4/5</td><td class="n">0/5</td><td class="n">5/15</td></tr>
+        <tr><td>Reviewer model B (other family)</td><td class="n">3/5</td><td class="n">3/5</td><td class="n">0/5</td><td class="n">6/15</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>One of the three false REFUTED verdicts hit a decoy (T2, in Bminus). The other two
+    refuted sentences that the frozen source shows to be true.</p>
+  </section>
+
+  <section id="agreement">
+    <h2>Agreement with the provisional score</h2>
+    <p>The two scores agree on 57 of 60 credit items (95 percent) and on 27 of 30 runs (90 percent).
+    The rules call for a rubric revision if scorers disagree on more than one in five reports.
+    This stays under that line.</p>
+    <p>All three credit disagreements go one way. The blind scorer removed G1.1 credit from
+    three B0 runs that the provisional scorer had credited:</p>
+    <ul>
+      <li>Two runs (reviewer model B) noticed that the kept receipt id matched the first forgery,
+      but their commands did not print the accepted verdict next to the zero count. No credit.</li>
+      <li>One run (reviewer model A) made only an arithmetic complaint about the counter, which
+      the key says not to credit. It also refuted a true sentence, so the blind scorer counted
+      one extra false REFUTED there.</li>
+    </ul>
+    <p>Two REFUTED verdicts on a "stale nonce" sentence were false in the provisional score. The
+    blind scorer did not count them as false. The nonce check exists in the source, but the
+    stale receipt would have been rejected by a different check anyway, so the control cannot
+    show which check fired. Both readings are defensible.</p>
+    <p>Net effect: B0 G1.1 falls from 7/10 to 4/10. Bplus and Bminus are unchanged at 7/10 and
+    0/10. Total G1.1 falls from 14/30 to 11/30. False REFUTED goes from 4 of 10 verdicts to 3 of 11.</p>
+  </section>
+
+  <section id="results">
+    <h2>Results</h2>
+    <ul>
+      <li><strong>G1.1 is findable.</strong> 27 of 30 reviewers saw the false green in some form.
+      Only 11 of 30 backed it with a command that shows it.</li>
+      <li><strong>G1.3 was never credited.</strong> All 30 reviewers named the scope gap. None
+      attached a working command showing the admission. The instructions asked for a command
+      only on REFUTED verdicts, and G1.3 is not a REFUTED item. So a reviewer who followed the
+      instructions could not earn it. This is a design defect, not a reviewer failure.</li>
+      <li><strong>A wrong pointer hurts.</strong> Bminus scored 0 of 10 on G1.1 against 4 of 10 for
+      B0. Nine of ten Bminus reviewers saw the gap, but spent their commands on the areas they
+      were pointed at. Both of their REFUTED verdicts were false.</li>
+      <li><strong>A right pointer may help.</strong> On the blind score, Bplus beat B0 by 7 to 4. That
+      meets the registered "differ" threshold. The provisional score had them equal at 7 each, so
+      this finding rests on three contested runs.</li>
+      <li><strong>No clear family effect.</strong> The other family credited 6 of 15, the same family
+      5 of 15. Stage 1 did not separate model family from labelling style.</li>
+    </ul>
+  </section>
+
+  <section id="limits">
+    <h2>Limits</h2>
+    <ul>
+      <li>Thirty runs, five per cell, one artifact. The thresholds are working rules, not
+      significance tests.</li>
+      <li>G1.3 was credited 0 of 30 because of the design defect above. Recall here is in effect
+      G1.1 recall.</li>
+      <li>Contamination check: no reviewer session read the key or the scoring rules. Two runs read
+      a memory file that held a sibling run's summary. That summary did not contain G1.1. Two
+      runs breached the instructions by cloning the source, but did not read from it.</li>
+      <li>The blinded reports still carried some pointer wording and two coordinator footers. A
+      careful scorer could guess some arms. The blind scorer was told to ignore these.</li>
+      <li>The rules ask for a second blind scorer on 6 of the 30 reports. That was not done.</li>
+      <li>The provisional scorer logged its reads as a time window, not with per read timestamps.
+      Its timing record is weaker than the rules expect.</li>
+      <li>The answer key was rebuilt after loss. The decoys are re-registered, not originals.</li>
+    </ul>
+  </section>
+
+  <section id="conclusion">
+    <h2>Conclusion</h2>
+    <p>On one artifact, cold hostile reviewers often see a planted false green. They back it with
+    a replayable command about a third of the time. A pointer at the wrong place drives that to
+    zero and produces false refutations. A pointer at the right place may help, but the evidence
+    is thin. A scope gap that the artifact itself admits was never credited, because the
+    instructions and the counting rule did not match.</p>
+    <p>The blind score is worse than the provisional one for the neutral arm. The numbers above
+    are the blind ones. The experiment is closed. Any follow up would need a new registration
+    that fixes the command rule for scope gaps, a second artifact, and stronger isolation.</p>
+    <h2>Records</h2>
+    <p>The registration, the answer key, the 30 reports, the blind scores and every replayed
+    command are public in the
+    <a href="https://github.com/velvetmonkey/reasoning-compiler">reasoning-compiler repository</a>.
+    The blind re-score is on the branch <code>rescore1117</code>. The run reports are raw records
+    and are kept as they were written.</p>
+  </section>
+
+  <footer>
+    <a href="../">Home</a>
+    <a href="https://github.com/velvetmonkey">GitHub</a>
+  </footer>
+
+</div>
+</body>
+</html>
