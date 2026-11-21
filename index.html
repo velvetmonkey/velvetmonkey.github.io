@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ben Cassie — formal methods and systems</title>
-<meta name="description" content="Ben Cassie, independent researcher in formal methods and systems. Machine-checked developments in Lean 4, tied to running code by conformance tests.">
+<title>Ben Cassie: Personal projects and research</title>
+<meta name="description" content="A home for my personal projects and research: deterministic systems, approval gates and Lean 4 proofs.">
 <style>
   :root{--night:#151719;--ink:#f1f1ef;--soft:#aaaead;--line:#393d3e;--code:#24282a}
   *{box-sizing:border-box}
@@ -13,154 +13,95 @@
   .wrap{width:min(100%,1060px);margin:0 auto;padding:7rem 3rem 5rem}
   a{color:inherit;text-decoration-color:#767b7a;text-decoration-thickness:1px;text-underline-offset:.2em}
   a:hover{text-decoration-color:var(--ink);text-decoration-thickness:2px}
-  header{padding-bottom:6rem}
+  header{padding-bottom:5.5rem}
   h1{max-width:10ch;margin:0;font-size:clamp(4rem,10vw,7.6rem);font-weight:800;line-height:.82;letter-spacing:-.08em}
-  .role{margin:2.2rem 0 0;color:var(--soft);font-size:.82rem;font-weight:700;letter-spacing:.08em}
-  .intro{max-width:790px;margin:3.5rem 0 0;font-size:clamp(1.55rem,3.2vw,2.35rem);font-weight:600;line-height:1.22;letter-spacing:-.035em}
-  section{padding:4.5rem 0;border-top:1px solid var(--line)}
-  h2{margin:0 0 3.3rem;font-size:clamp(2.7rem,6vw,5rem);font-weight:800;line-height:.9;letter-spacing:-.06em}
-  h3{margin:3.4rem 0 .75rem;font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
-  p{max-width:750px;margin:0 0 1.25rem;color:#d0d2d1}
+  .headline{max-width:790px;margin:2.6rem 0 0;font-size:clamp(1.45rem,3vw,2.15rem);font-weight:700;line-height:1.2;letter-spacing:-.03em;color:var(--ink)}
+  .bio{max-width:750px;margin:1.5rem 0 0;font-size:1.08rem;color:#d0d2d1}
+  nav.jump{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2.4rem;font-size:.82rem;font-weight:700;letter-spacing:.06em;color:var(--soft)}
+  section{padding:4.25rem 0;border-top:1px solid var(--line)}
+  h2{margin:0 0 2.6rem;font-size:clamp(2.5rem,5.5vw,4.5rem);font-weight:800;line-height:.9;letter-spacing:-.06em}
+  h3{margin:2.8rem 0 .7rem;font-size:1.12rem;font-weight:800;letter-spacing:-.02em}
+  p{max-width:750px;margin:0 0 1.2rem;color:#d0d2d1}
   code{padding:.12em .3em;background:var(--code);color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82em}
-  ul.repos{max-width:900px;margin:1rem 0 0;padding:0;list-style:none}
-  ul.repos li{display:grid;grid-template-columns:13rem 1fr;gap:1.25rem;padding:1rem 0;border-top:1px solid var(--line)}
-  ul.repos li:last-child{border-bottom:1px solid var(--line)}
-  ul.repos li>a{font-weight:700}
-  ul.repos .desc,.note{color:var(--soft)}
-  ul.background-list{max-width:900px;margin:1rem 0 0;padding:0;list-style:none}
-  ul.background-list li{display:block;padding:1rem 0;border-top:1px solid var(--line)}
-  ul.background-list li:last-child{border-bottom:1px solid var(--line)}
-  .note{font-size:.88rem}
-  #technical-note .note{max-width:850px;font-size:1rem}
+  .slot{max-width:750px;margin:1.6rem 0 0;padding:1.15rem 1.35rem;border:1px solid var(--line);background:#1b1e21;color:var(--soft);font-size:.94rem}
+  .slot strong{color:var(--ink)}
+  ol.essays{max-width:750px;margin:1rem 0 0;padding:0;list-style:none}
+  ol.essays li{display:flex;justify-content:space-between;gap:1rem;padding:.95rem 0;border-top:1px solid var(--line)}
+  ol.essays li:last-child{border-bottom:1px solid var(--line)}
+  ol.essays .title{font-weight:700;color:var(--ink)}
+  ol.essays .status{color:var(--soft);font-size:.88rem;white-space:nowrap}
+  .note{color:var(--soft);font-size:.9rem}
   footer{display:flex;gap:2rem;padding-top:2rem;border-top:1px solid var(--line);font-size:.82rem;font-weight:700;letter-spacing:.08em}
   @media (max-width:620px){
     .wrap{padding:4rem 1.25rem 3rem}
-    header{padding-bottom:4.5rem}
+    header{padding-bottom:4rem}
     h1{font-size:4rem}
-    .role{font-size:.72rem}
-    .intro{margin-top:2.5rem;font-size:1.58rem}
+    .headline{margin-top:2rem;font-size:1.45rem}
     section{padding:3.25rem 0}
-    h2{margin-bottom:2.4rem;font-size:3rem}
-    ul.repos li{display:block}
-    ul.repos .desc{display:block;margin-top:.3rem}
+    h2{margin-bottom:2rem;font-size:2.8rem}
+    ol.essays li{flex-direction:column;gap:.25rem}
     footer{flex-wrap:wrap;gap:1rem 1.5rem}
   }
 </style>
+<meta property="og:image" content="https://velvetmonkey.github.io/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <div class="wrap">
 
   <header>
     <h1>Ben Cassie</h1>
-    <p class="role">Independent researcher · formal methods and systems</p>
-    <p class="intro">I build small, machine-checked developments in Lean&nbsp;4 and the engineering
-    that connects them to running code: conformance tests, signed evidence, and plainly stated
-    limits.</p>
+    <p class="headline">Rules decide, models explain. Nothing silently overwrites a conflict.</p>
+    <p class="bio">A home for my personal projects and research: deterministic systems, approval gates and Lean 4 proofs.</p>
+    <nav class="jump" aria-label="Page sections">
+      <a href="#entity-desk">Entity Desk</a>
+      <a href="#seal">Seal</a>
+      <a href="#writing">Writing</a>
+      <a href="#research">Research foundation</a>
+      <a href="#checked">What checked means</a>
+    </nav>
   </header>
+
+  <section id="entity-desk">
+    <h2>Entity Desk</h2>
+    <p>Entity Desk is a current project: a deterministic pass highlights disagreements between sources, and a model explains them from cited evidence. The private C#/.NET project uses public open data from GLEIF, SEC EDGAR and Wikidata. Its first planned feature is Deal Watch.</p>
+    <p>When sources disagree on an entity record, a deterministic pass surfaces the exact mismatch rather than blending or overwriting values. The model explains the disagreement from cited evidence so a person can review it directly. Nothing silently overwrites a conflict.</p>
+    <div class="slot"><strong>Status: private repository.</strong> Entity Desk is private today and will go public later. The repository link, architecture notes and Deal Watch walkthrough will sit here once published.</div>
+  </section>
 
   <section id="seal">
     <h2>Seal</h2>
-    <p>Seal is a permission gate for AI agents. Its current production adapter mediates MCP
-    <code>tools/call</code>: protected actions are blocked by default, and a blocked action runs
-    only after a person approves that exact action, once. When the gate can write its receipt directory, every decision is recorded as a receipt.
-    It enforces authorization at the effect boundary; it does not claim to read intent.</p>
-    <p>Seal supports Linux x86-64 and macOS x64 and arm64. Windows, Linux ARM, and other
-    platforms are not supported. Download
-    <a href="https://github.com/velvetmonkey/seal/releases/download/v1.0.0/seal-v1.0.0-linux-x64"><code>seal-v1.0.0-linux-x64</code></a>,
-    then install it with<br>
-    <code>./seal-v1.0.0-linux-x64 --sha256 7e657ff81f07226d32e0917c59e66f36b88b6098ab873a56d0c3dda99ef37f01 --bytes 6421190 --prefix ~/.local</code>.</p>
-    <p class="note"><a href="https://github.com/velvetmonkey/seal">Repository</a> ·
-    <a href="https://github.com/velvetmonkey/seal/blob/main/docs/archive/CLAIMS-MATRIX.md">Claims matrix</a></p>
+    <p>Seal is the first shipped instance of the same thesis. It is a local MCP approval gate mediating <code>tools/call</code>: protected actions are blocked by default, and a blocked action runs only after a person approves that exact call once. Calls that drift from the approved payload are refused, and decisions are recorded as signed receipts when the receipt directory is writable.</p>
+    <p>Seal is a gate, not a sandbox. It enforces authorisation at the effect boundary and does not claim to read intent. Checking a receipt does not establish that the recorded tool effect happened.</p>
+    <p>The formal scope stays narrow and explicit. Lean&nbsp;4 theorems cover the mediation kernel (non-bypass and verifiable records), not the whole deployed binary. Effect commitments are tested for sufficiency with <a href="https://github.com/velvetmonkey/collision-check">collision-check</a>, which caught a concrete collision in the pre-v2 field set and motivated <code>args_hash</code>. The Rust and WASM artefacts are tied to the proofs by byte-exact conformance tests over a corpus, not by a theorem over every compiled instruction. Supported kernel receipts can be re-derived locally in a browser or CLI against pinned WASM bytes.</p>
+    <p class="note"><a href="https://velvetmonkey.github.io/seal/start/install/">Install and docs</a> · <a href="https://github.com/velvetmonkey/seal">Repository</a> · <a href="https://velvetmonkey.github.io/seal-check/">Receipt checker</a> · <a href="https://github.com/velvetmonkey/seal-assurance-kit">Assurance kit</a> · <a href="https://github.com/velvetmonkey/seal#guarantees-and-non-guarantees">Guarantees and non-guarantees</a></p>
   </section>
 
-  <section id="other-work">
-    <h2>Other work</h2>
-
-    <h3>attention-lean</h3>
-    <p>A Lean&nbsp;4 / Mathlib formalisation of hard and soft attention expressivity over Boolean cubes.
-    The main theorem shows that for every odd n&nbsp;≥&nbsp;5, strict majority needs at least
-    (n+3)/2 attention heads — one more than its certificate bound — and the five-bit case is
-    exact: k(maj₅)&nbsp;=&nbsp;4. Structural proofs are kernel-checked with no
-    <code>sorry</code> and no <code>native_decide</code>; enumerated cases are isolated and
-    pinned separately.</p>
-    <p class="note"><a href="https://github.com/velvetmonkey/attention-lean">Repository</a> ·
-    <a href="https://zenodo.org/records/21298767">Paper on Zenodo</a></p>
-
-    <h3>SafeMesh</h3>
-    <p>An embeddable library for state that must converge after network partitions. The verified
-    claim is narrow and stated in-repo: five CRDTs (G-Set, G-Counter, PN-Counter, OR-Set,
-    RGA/Text) carry Lean convergence proofs, tied to the Rust implementation by differential
-    tests against a Lean-generated oracle. The event log, wire encoding, and language bindings
-    are tested engineering, not proofs.</p>
-    <p class="note"><a href="https://github.com/velvetmonkey/safemesh">safemesh</a> · <a href="https://velvetmonkey.github.io/safemesh/">Documentation</a> ·
-    <a href="https://github.com/velvetmonkey/crdt-lean">crdt-lean</a> ·
-    <a href="https://github.com/velvetmonkey/temporal-logic-lean">temporal-logic-lean</a></p>
-
-    <h3>Observer Patch Holography</h3>
-    <p>I am a co-author of <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/observers_are_all_you_need.pdf"><em>Observers Are All You Need</em></a>
-    (Bernhard Mueller et al., 2026), the first paper on Observer Patch Holography (OPH). In May 2026 I pointed out
-    that my witness work and OPH describe the same object: the consensus view of the observer patches is the floor
-    of the basin that their repair descent reaches. My paper <a href="https://doi.org/10.5281/zenodo.20179565"><em>Barrier
-    asymmetry in self-modelling gradient flow: a witness-corrected free energy</em></a> places consciousness, the witness,
-    at the bottom of that gradient descent.</p>
-    <p>From May to November 2026 I contributed 19 merged Lean&nbsp;4 pull requests to OPH: the first Lean scaffold, no-go results
-    that locate the boundary of the central-interface collar clause (issue #544), the A5 equivariance no-go, finite
-    stability and rate results, the finite-carrier Gibbs entropy limit, and a finite bridge from conditional resampling to heat-bath repair. They machine-check stated propositions.
-    They do not endorse OPH&rsquo;s wider derivation claims.</p>
-    <p class="note"><a href="https://github.com/FloatingPragma/observer-patch-holography">OPH repository</a> ·
-    <a href="https://github.com/FloatingPragma/observer-patch-holography/pulls?q=is%3Apr+author%3Avelvetmonkey+is%3Amerged">My merged pull requests</a></p>
-
-    <h3>The Lean corpus</h3>
-    <p>A family of small Lean&nbsp;4 developments, each pinning one claim — gradient descent,
-    Kuramoto synchronisation, CRDT convergence, temporal-logic enforcement, PAC bounds — with
-    axiom footprints and non-claims listed per repository, indexed in one place. The
-    <a href="https://github.com/velvetmonkey/kuramoto-lean">kuramoto-lean</a> count is 39:
-    on its <code>master</code> branch, count only lines beginning <code>theorem </code> in tracked
-    <code>*.lean</code> files, excluding paths in test/tests and example/examples directories;
-    lemmas and private declarations do not count. From a fresh clone, run
-    <code>git ls-files '*.lean' | awk '!/(^|\/)[Tt]ests?\// &amp;&amp; !/(^|\/)[Ee]xamples?\//' | xargs -r grep -h -E '^theorem ' | wc -l</code>.</p>
-    <p class="note"><a href="https://velvetmonkey.github.io/lean/">Corpus index</a> ·
-    <a href="https://github.com/velvetmonkey?tab=repositories&amp;q=lean">All Lean repositories</a></p>
-
-    <h3>Reasoning compiler, stage 1</h3>
-    <p>A closed experiment: can a hostile reviewer from another model family find planted gaps in a
-    specification when every verdict needs a replayable command? On one artifact, a blind score
-    credited the planted false green in 11 of 30 runs and the admitted scope gap in none.</p>
-    <p class="note"><a href="notes/reasoning-compiler-stage1.html">Experiment note</a></p>
+  <section id="writing">
+    <h2>Writing</h2>
+    <p>Four essays are planned to lay out the architecture, failure modes and shared structures behind this work. None are published yet; links will appear here as each essay is released.</p>
+    <ol class="essays">
+      <li><span class="title">1. Every Receipt Was Honest</span><span class="status">Planned</span></li>
+      <li><span class="title">2. Weeks in 2018, Fifteen Minutes in 2026</span><span class="status">Planned</span></li>
+      <li><span class="title">3. Rules Decide, Models Explain</span><span class="status">Planned</span></li>
+      <li><span class="title">4. Same Lattice, Different Domain</span><span class="status">Planned</span></li>
+    </ol>
   </section>
 
-  <section id="technical-note">
-    <h2>Technical note</h2>
-    <p class="note">For the reader who wants the proof story behind Seal, the family target is
-    one sentence: the agent authorization gate whose decision rule is machine-checked, whose
-    effect commitment is tested for sufficiency, and whose deployed decisions can be
-    independently re-derived against pinned kernel bytes. Each clause is a family claim with
-    today&rsquo;s scope. The decision rule is a Lean&nbsp;4 development whose theorems cover the
-    mediation kernel — non-bypass and a verifiable record — not the whole deployed system. The
-    effect commitment is <em>tested</em> to carry enough to identify the exact effect it
-    authorizes, not assumed to: the pre-v2 field set failed that check on a concrete collision,
-    and that is why <code>args_hash</code> exists. Independent re-derivation against pinned
-    kernel bytes holds for the family&rsquo;s kernel receipts, which replay in seal-check
-    against wasm whose bytes are pinned and re-hashed: for those receipts, every decision emits
-    a tamper-evident receipt anyone can re-derive in a browser or CLI, with no toolchain to
-    install. Those claims remain scoped to the family&rsquo;s kernel receipts. The
-    family&rsquo;s Rust and wasm artifacts (seal-host and the assurance kit) are connected to
-    the proofs by byte-exact conformance tests over a corpus, not by a theorem about every
-    compiled instruction. What is proven, tested, assumed, and not
-    claimed is kept in one table: the
-    <a href="https://github.com/velvetmonkey/seal/blob/main/docs/archive/CLAIMS-MATRIX.md">claims
-    matrix</a>.</p>
+  <section id="research">
+    <h2>Research foundation</h2>
+    <p>Lean 4 proofs state their model, axiom footprint and non-claims.</p>
+    <p><a href="https://github.com/velvetmonkey/safemesh">SafeMesh</a> connects Rust CRDTs to Lean convergence proofs through differential tests; bindings and wire encoding remain tested engineering.</p>
+    <p>I co-authored <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/observers_are_all_you_need.pdf"><em>Observers Are All You Need</em></a> and contributed Lean proofs of stated propositions, not OPH's wider claims.</p>
+    <p>My related paper is <a href="https://doi.org/10.5281/zenodo.20179565"><em>Barrier asymmetry in self-modelling gradient flow: a witness-corrected free energy</em></a>.</p>
+    <p><a href="https://github.com/velvetmonkey/witness-lab">Witness Lab</a> and <a href="https://github.com/velvetmonkey/reasoning-compiler">Reasoning compiler</a> test claims with explicit failure cases.</p>
+    <p><a href="https://velvetmonkey.github.io/lean/">Lean 4 proof corpus index</a></p>
   </section>
 
-  <section id="background">
-    <h2>Background</h2>
-    <ul class="background-list">
-      <li>Product Architect, Federated Hermes International, London, 2018 to present</li>
-      <li>Lead Developer and Consultant, Getbee.com, Dubai and remote, 2017 to 2018</li>
-      <li>Treasury IT, Deutsche Bank, London, 2016</li>
-      <li>Associate Director, UBS Investment Bank, London, 2005 to 2016. DevOps lead, CVA risk warehouse, desk quantitative development, structured rates and credit.</li>
-      <li>C++ Developer, LexisNexis, 2001 to 2004</li>
-    </ul>
+  <section id="checked">
+    <h2>What checked means</h2>
+    <p>Claims need receipts. Lean proofs apply only to their stated models and axiom footprints. Differential tests, finite conformance checks, numerical demos and deployed software each carry a different scope, and non-guarantees stay stated alongside what passed.</p>
+    <p class="note"><a href="https://github.com/velvetmonkey/seal#guarantees-and-non-guarantees">Seal guarantees and non-guarantees</a> · <a href="https://velvetmonkey.github.io/safemesh/proof/">SafeMesh proof boundary</a></p>
   </section>
 
   <footer>
