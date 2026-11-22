@@ -25,11 +25,6 @@
   code{padding:.12em .3em;background:var(--code);color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82em}
   .slot{max-width:750px;margin:1.6rem 0 0;padding:1.15rem 1.35rem;border:1px solid var(--line);background:#1b1e21;color:var(--soft);font-size:.94rem}
   .slot strong{color:var(--ink)}
-  ol.essays{max-width:750px;margin:1rem 0 0;padding:0;list-style:none}
-  ol.essays li{display:flex;justify-content:space-between;gap:1rem;padding:.95rem 0;border-top:1px solid var(--line)}
-  ol.essays li:last-child{border-bottom:1px solid var(--line)}
-  ol.essays .title{font-weight:700;color:var(--ink)}
-  ol.essays .status{color:var(--soft);font-size:.88rem;white-space:nowrap}
   .note{color:var(--soft);font-size:.9rem}
   footer{display:flex;gap:2rem;padding-top:2rem;border-top:1px solid var(--line);font-size:.82rem;font-weight:700;letter-spacing:.08em}
   @media (max-width:620px){
@@ -39,7 +34,6 @@
     .headline{margin-top:2rem;font-size:1.45rem}
     section{padding:3.25rem 0}
     h2{margin-bottom:2rem;font-size:2.8rem}
-    ol.essays li{flex-direction:column;gap:.25rem}
     footer{flex-wrap:wrap;gap:1rem 1.5rem}
   }
 </style>
@@ -56,7 +50,6 @@
     <nav class="jump" aria-label="Page sections">
       <a href="#entity-desk">Entity Desk</a>
       <a href="#seal">Seal</a>
-      <a href="#writing">Writing</a>
       <a href="#research">Research foundation</a>
       <a href="#checked">What checked means</a>
     </nav>
@@ -75,17 +68,6 @@
     <p>Seal is a gate, not a sandbox. It enforces authorisation at the effect boundary and does not claim to read intent. Checking a receipt does not establish that the recorded tool effect happened.</p>
     <p>The formal scope stays narrow and explicit. Lean&nbsp;4 theorems cover the mediation kernel (non-bypass and verifiable records), not the whole deployed binary. Effect commitments are tested for sufficiency with <a href="https://github.com/velvetmonkey/collision-check">collision-check</a>, which caught a concrete collision in the pre-v2 field set and motivated <code>args_hash</code>. The Rust and WASM artefacts are tied to the proofs by byte-exact conformance tests over a corpus, not by a theorem over every compiled instruction. Supported kernel receipts can be re-derived locally in a browser or CLI against pinned WASM bytes.</p>
     <p class="note"><a href="https://velvetmonkey.github.io/seal/start/install/">Install and docs</a> · <a href="https://github.com/velvetmonkey/seal">Repository</a> · <a href="https://velvetmonkey.github.io/seal-check/">Receipt checker</a> · <a href="https://github.com/velvetmonkey/seal-assurance-kit">Assurance kit</a> · <a href="https://github.com/velvetmonkey/seal#guarantees-and-non-guarantees">Guarantees and non-guarantees</a></p>
-  </section>
-
-  <section id="writing">
-    <h2>Writing</h2>
-    <p>Four essays are planned to lay out the architecture, failure modes and shared structures behind this work. None are published yet; links will appear here as each essay is released.</p>
-    <ol class="essays">
-      <li><span class="title">1. Every Receipt Was Honest</span><span class="status">Planned</span></li>
-      <li><span class="title">2. Weeks in 2018, Fifteen Minutes in 2026</span><span class="status">Planned</span></li>
-      <li><span class="title">3. Rules Decide, Models Explain</span><span class="status">Planned</span></li>
-      <li><span class="title">4. Same Lattice, Different Domain</span><span class="status">Planned</span></li>
-    </ol>
   </section>
 
   <section id="research">
